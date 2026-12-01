@@ -1,0 +1,124 @@
+"""Page Object du catalogue produits."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.support.ui import Select
+
+from automation.pages.base_page import BasePage
+from automation.utils.helpers import parse_money
+
+
+class InventoryPage(BasePage):
+    TITLE = (By.CSS_SELECTOR, "[data-test='title']")
+    CART_LINK = (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
+    BADGE = (By.CSS_SELECTOR, "[data-test='shopping-cart-badge']")
+    SORT = (By.CSS_SELECTOR, "[data-test='product-sort-container']")
+    ITEM = (By.CSS_SELECTOR, "[data-test='inventory-item']")
+    NAME = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
+    PRICE = (By.CSS_SELECTOR, "[data-test='inventory-item-price']")
+
+    def wait_loaded(self) -> "InventoryPage":
+        self.wait_visible(self.TITLE)
+        self.wait_url_contains("inventory.html")
+        return self
+
+    def product_cards(self):
+        cards = self.driver.find_elements(*self.ITEM)
+        if not cards:  # Repli uniquement pour les versions de démonstration sans data-test sur le conteneur.
+            cards = self.driver.find_elements(By.CSS_SELECTOR, ".inventory_item")
+        return cards
+
+    def product_names(self) -> list[str]:
+        self.wait.until(lambda driver: len(self.product_cards()) > 0)
+        names = []
+        for card in self.product_cards():
+            element = card.find_element(*self.NAME) if card.find_elements(*self.NAME) else card.find_element(By.CSS_SELECTOR, ".inventory_item_name")
+            names.append(element.text.strip())
+        return names
+
+    def product_prices(self) -> list[Decimal]:
+        self.wait.until(lambda driver: len(self.product_cards()) > 0)
+        result: list[Decimal] = []
+        for card in self.product_cards():
+            element = card.find_element(*self.PRICE) if card.find_elements(*self.PRICE) else card.find_element(By.CSS_SELECTOR, ".inventory_item_price")
+            result.append(parse_money(element.text))
+        return result
+
+    def product_image_sources(self) -> list[str]:
+        self.wait.until(lambda driver: len(self.product_cards()) > 0)
+        sources: list[str] = []
+        for card in self.product_cards():
+            image = card.find_element(By.CSS_SELECTOR, "[data-test='inventory-item-img'], img.inventory_item_img")
+            sources.append(image.get_attribute("src") or "")
+        return sources
+
+    def sort_by(self, value: str) -> None:
+        Select(self.wait_visible(self.SORT)).select_by_value(value)
+        self.wait.until(lambda _driver: self._order_matches(value))
+
+    def _order_matches(self, value: str) -> bool:
+        names = self.product_names()
+        prices = self.product_prices()
+        if value == "az":
+            return names == sorted(names, key=str.casefold)
+        if value == "za":
+            return names == sorted(names, key=str.casefold, reverse=True)
+        if value == "lohi":
+            return prices == sorted(prices)
+        if value == "hilo":
+            return prices == sorted(prices, reverse=True)
+        return True
+
+    def _card_for(self, product_name: str):
+        for card in self.product_cards():
+            name = card.find_element(*self.NAME) if card.find_elements(*self.NAME) else card.find_element(By.CSS_SELECTOR, ".inventory_item_name")
+            if name.text.strip() == product_name:
+                return card
+        raise LookupError(f"Produit introuvable dans le catalogue : {product_name}")
+
+    def add_product(self, product_name: str) -> None:
+        card = self._card_for(product_name)
+        button = card.find_element(By.CSS_SELECTOR, "button[data-test^='add-to-cart'], button.btn_inventory")
+        button.click()
+
+    def remove_product(self, product_name: str) -> None:
+        card = self._card_for(product_name)
+        button = card.find_element(By.CSS_SELECTOR, "button[data-test^='remove'], button.btn_inventory")
+        button.click()
+
+    def double_click_add_product(self, product_name: str) -> None:
+        """Envoie un double-clic réel sur le bouton pour vérifier l'idempotence."""
+        button = self._card_for(product_name).find_element(
+            By.CSS_SELECTOR, "button[data-test^='add-to-cart'], button.btn_inventory"
+        )
+        ActionChains(self.driver).double_click(button).perform()
+
+    def add_detail_product(self) -> None:
+        button = self.wait_clickable((By.CSS_SELECTOR, "button[data-test^='add-to-cart'], button.btn_inventory"))
+        button.click()
+
+    def open_product(self, product_name: str) -> None:
+        self._card_for(product_name).find_element(*self.NAME).click()
+        self.wait_url_contains("inventory-item.html")
+
+    def open_product_image(self, product_name: str) -> None:
+        card = self._card_for(product_name)
+        image = card.find_element(By.CSS_SELECTOR, "[data-test='inventory-item-img'], .inventory_item_img")
+        image.click()
+        self.wait_url_contains("inventory-item.html")
+
+    def product_detail_name(self) -> str:
+        return self.wait_visible(self.NAME).text.strip()
+
+    def cart_count(self) -> int:
+        badges = self.driver.find_elements(*self.BADGE)
+        return int(badges[0].text) if badges and badges[0].text.strip() else 0
+
+    def open_cart(self) -> None:
+        self.click(self.CART_LINK)
+        self.wait_url_contains("cart.html")

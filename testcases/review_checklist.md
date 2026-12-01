@@ -4,8 +4,8 @@
 
 ## Bilan de génération / validation
 
-- Cas bruts générés : **50**.
-- Cas validés automatiquement après revue statique : **50**.
+- Cas bruts générés : **52**.
+- Cas validés automatiquement après revue statique : **52**.
 - Cas corrigés lors des retries LLM : **0**.
 - Cas rejetés : **0**.
 - Aucun cas n'est présenté comme un résultat Selenium tant que le navigateur n'a pas exécuté le scénario.
@@ -34,6 +34,7 @@
 | TC-US1-008 | US1 | US1-AC03 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US1-009 | US1 | US1-AC03 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US1-010 | US1 | US1-AC01 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
+| TC-US1-011 | US1 | US1-AC01 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US2-001 | US2 | US2-AC01 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US2-002 | US2 | US2-AC02 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US2-003 | US2 | US2-AC02 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
@@ -44,6 +45,7 @@
 | TC-US2-008 | US2 | US2-AC02 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US2-009 | US2 | US2-AC03 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US2-010 | US2 | US2-AC04 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
+| TC-US2-011 | US2 | US2-AC01 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US3-001 | US3 | US3-AC01 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US3-002 | US3 | US3-AC04 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |
 | TC-US3-003 | US3 | US3-AC02 | OK | À exécuter | Relecture statique effectuée : scénario, données et critère vérifiés. L'oracle interactif reste à confirmer par une exécution Selenium sur navigateur. |

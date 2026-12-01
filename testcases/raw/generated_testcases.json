@@ -260,6 +260,32 @@
     "review_notes": ""
   },
   {
+    "id": "TC-US1-011",
+    "user_story": "US1",
+    "objective": "Connexion performance_glitch_user",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "performance_glitch_user",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : connexion performance_glitch_user.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'authentification finit par afficher le catalogue dans un délai étendu.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US1-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
     "id": "TC-US2-001",
     "user_story": "US2",
     "objective": "Affichage des six produits",
@@ -504,6 +530,32 @@
     "acceptance_criterion": "US2-AC04",
     "suite": "functional",
     "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-011",
+    "user_story": "US2",
+    "objective": "Cohérence des images pour problem_user",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "problem_user",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : cohérence des images pour problem_user.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les images visibles sont associées à des produits cohérents; toute image répétée ou incorrecte est signalée comme anomalie.",
+    "type": "négatif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US2-AC01",
+    "suite": "functional",
+    "priority": "P1",
     "status": "draft",
     "review_notes": ""
   },

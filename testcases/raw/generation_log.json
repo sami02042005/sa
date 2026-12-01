@@ -1,18 +1,18 @@
 {
   "provider": "mock",
-  "cases_generated": 50,
+  "cases_generated": 52,
   "stories": [
     {
       "user_story": "US1",
       "attempts": 1,
       "repair_errors": [],
-      "generated": 10
+      "generated": 11
     },
     {
       "user_story": "US2",
       "attempts": 1,
       "repair_errors": [],
-      "generated": 10
+      "generated": 11
     },
     {
       "user_story": "US3",

@@ -19,6 +19,7 @@ _SCENARIOS: dict[str, list[dict[str, Any]]] = {
         ("Espaces autour du nom d'utilisateur", "négatif", "Devinette d'erreur", "US1-AC03", {"username": " standard_user ", "password": "secret_sauce"}, "La connexion est refusée; aucun utilisateur inattendu n'est authentifié."),
         ("Session absente après échec", "négatif", "Transition d'états", "US1-AC03", {"username": "standard_user", "password": "incorrect"}, "Après l'échec, l'utilisateur reste déconnecté et une route protégée n'est pas accessible."),
         ("Utilisateur de démonstration problem_user", "positif", "Table de décision", "US1-AC01", {"username": "problem_user", "password": "secret_sauce"}, "L'authentification réussit; le catalogue est affiché."),
+        ("Connexion performance_glitch_user", "positif", "Partition d'équivalence", "US1-AC01", {"username": "performance_glitch_user", "password": "secret_sauce"}, "L'authentification finit par afficher le catalogue dans un délai étendu."),
     ],
     "US2": [
         ("Affichage des six produits", "positif", "Partition d'équivalence", "US2-AC01", {}, "Six fiches de produit sont visibles avec nom et prix."),
@@ -31,6 +32,7 @@ _SCENARIOS: dict[str, list[dict[str, Any]]] = {
         ("Conservation des produits après tri", "positif", "Devinette d'erreur", "US2-AC02", {"sort": "price_asc"}, "Le tri change l'ordre sans ajouter ni supprimer de produit."),
         ("Prix comparés numériquement", "positif", "Analyse des valeurs limites", "US2-AC03", {"sort": "price_asc"}, "Le premier prix est inférieur ou égal au suivant pour toute la liste."),
         ("Sélection du nom et de l'image", "positif", "Partition d'équivalence", "US2-AC04", {"product": "Sauce Labs Bike Light"}, "Le nom et l'image ouvrent le même détail produit."),
+        ("Cohérence des images pour problem_user", "négatif", "Devinette d'erreur", "US2-AC01", {"username": "problem_user", "password": "secret_sauce"}, "Les images visibles sont associées à des produits cohérents; toute image répétée ou incorrecte est signalée comme anomalie."),
     ],
     "US3": [
         ("Ajout d'un article", "positif", "Partition d'équivalence", "US3-AC01", {"items": 1}, "L'article apparaît dans le panier et le badge vaut 1."),

@@ -1,9 +1,9 @@
 ﻿user_story,criterion_id,criterion,test_case_ids,coverage
-US1,US1-AC01,je suis authentifié et le catalogue des produits est affiché.,TC-US1-001;TC-US1-010,couvert
+US1,US1-AC01,je suis authentifié et le catalogue des produits est affiché.,TC-US1-001;TC-US1-010;TC-US1-011,couvert
 US1,US1-AC02,"la connexion est refusée, je reste sur l'écran de connexion et un message explicite indique le premier champ obligatoire manquant.",TC-US1-003;TC-US1-004,couvert
 US1,US1-AC03,la connexion est refusée et le message d'erreur de correspondance des identifiants est affiché.,TC-US1-002;TC-US1-006;TC-US1-007;TC-US1-008;TC-US1-009,couvert
 US1,US1-AC04,l'accès est refusé et un message indique que le compte est verrouillé.,TC-US1-005,couvert
-US2,US2-AC01,"les produits présentent leur nom, leur prix et un accès à leur détail.",TC-US2-001,couvert
+US2,US2-AC01,"les produits présentent leur nom, leur prix et un accès à leur détail.",TC-US2-001;TC-US2-011,couvert
 US2,US2-AC02,les produits sont ordonnés respectivement de A à Z ou de Z à A.,TC-US2-002;TC-US2-003;TC-US2-008,couvert
 US2,US2-AC03,les produits sont ordonnés respectivement du moins cher au plus cher ou du plus cher au moins cher.,TC-US2-004;TC-US2-005;TC-US2-009,couvert
 US2,US2-AC04,la page détail correspond au produit choisi et le retour ramène au catalogue.,TC-US2-006;TC-US2-007;TC-US2-010,couvert
