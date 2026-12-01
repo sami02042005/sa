@@ -1,0 +1,38 @@
+# Secrets et environnements locaux
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+ENV/
+.python-version.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Selenium / navigateur
+geckodriver.log
+chromedriver.log
+*.log
+
+# Résultats de tests éphémères / captures sensibles
+reports/screenshots/*
+!reports/screenshots/.gitkeep
+
+# Archives et livrables générés externes
+artifacts/
+dist/
+build/
+*.egg-info/
+
+# Éditeurs / OS
+.DS_Store
+.idea/
+.vscode/

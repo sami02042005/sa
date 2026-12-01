@@ -1,0 +1,1263 @@
+[
+  {
+    "id": "TC-US1-001",
+    "user_story": "US1",
+    "objective": "Connexion standard valide",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : connexion standard valide.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le catalogue est affiché et l'URL se termine par /inventory.html.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US1-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-002",
+    "user_story": "US1",
+    "objective": "Mot de passe incorrect",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "standard_user",
+      "password": "incorrect"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : mot de passe incorrect.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée et le message indique que les identifiants ne correspondent pas.",
+    "type": "négatif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US1-AC03",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-003",
+    "user_story": "US1",
+    "objective": "Nom d'utilisateur absent",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : nom d'utilisateur absent.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée; le message signale que le nom d'utilisateur est requis.",
+    "type": "négatif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US1-AC02",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-004",
+    "user_story": "US1",
+    "objective": "Mot de passe absent",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "standard_user",
+      "password": ""
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : mot de passe absent.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée; le message signale que le mot de passe est requis.",
+    "type": "négatif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US1-AC02",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-005",
+    "user_story": "US1",
+    "objective": "Compte verrouillé",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "locked_out_user",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : compte verrouillé.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée et un message signale que le compte est verrouillé.",
+    "type": "négatif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US1-AC04",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-006",
+    "user_story": "US1",
+    "objective": "Nom inconnu avec mot de passe valide",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "utilisateur_inconnu",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : nom inconnu avec mot de passe valide.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée avec le message d'identifiants non reconnus.",
+    "type": "négatif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US1-AC03",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-007",
+    "user_story": "US1",
+    "objective": "Casse du nom d'utilisateur",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "STANDARD_USER",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : casse du nom d'utilisateur.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion n'ouvre pas le catalogue et affiche une erreur d'identifiants.",
+    "type": "négatif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US1-AC03",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-008",
+    "user_story": "US1",
+    "objective": "Espaces autour du nom d'utilisateur",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": " standard_user ",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : espaces autour du nom d'utilisateur.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La connexion est refusée; aucun utilisateur inattendu n'est authentifié.",
+    "type": "négatif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US1-AC03",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-009",
+    "user_story": "US1",
+    "objective": "Session absente après échec",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "standard_user",
+      "password": "incorrect"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : session absente après échec.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Après l'échec, l'utilisateur reste déconnecté et une route protégée n'est pas accessible.",
+    "type": "négatif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US1-AC03",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US1-010",
+    "user_story": "US1",
+    "objective": "Utilisateur de démonstration problem_user",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "username": "problem_user",
+      "password": "secret_sauce"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : utilisateur de démonstration problem_user.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'authentification réussit; le catalogue est affiché.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US1-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-001",
+    "user_story": "US2",
+    "objective": "Affichage des six produits",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : affichage des six produits.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Six fiches de produit sont visibles avec nom et prix.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US2-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-002",
+    "user_story": "US2",
+    "objective": "Tri des noms A-Z",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "az"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : tri des noms a-z.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les noms affichés sont en ordre alphabétique croissant.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US2-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-003",
+    "user_story": "US2",
+    "objective": "Tri des noms Z-A",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "za"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : tri des noms z-a.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les noms affichés sont en ordre alphabétique décroissant.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US2-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-004",
+    "user_story": "US2",
+    "objective": "Tri des prix croissant",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "price_asc"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : tri des prix croissant.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les prix affichés sont en ordre numérique croissant.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US2-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-005",
+    "user_story": "US2",
+    "objective": "Tri des prix décroissant",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "price_desc"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : tri des prix décroissant.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les prix affichés sont en ordre numérique décroissant.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US2-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-006",
+    "user_story": "US2",
+    "objective": "Ouverture du détail d'un produit",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "product": "Sauce Labs Backpack"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : ouverture du détail d'un produit.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La page de détail présente le produit sélectionné et son prix.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US2-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-007",
+    "user_story": "US2",
+    "objective": "Retour du détail vers le catalogue",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "product": "Sauce Labs Backpack"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : retour du détail vers le catalogue.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le retour navigateur réaffiche le catalogue.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US2-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-008",
+    "user_story": "US2",
+    "objective": "Conservation des produits après tri",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "price_asc"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : conservation des produits après tri.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le tri change l'ordre sans ajouter ni supprimer de produit.",
+    "type": "positif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US2-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-009",
+    "user_story": "US2",
+    "objective": "Prix comparés numériquement",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "sort": "price_asc"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : prix comparés numériquement.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le premier prix est inférieur ou égal au suivant pour toute la liste.",
+    "type": "positif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US2-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US2-010",
+    "user_story": "US2",
+    "objective": "Sélection du nom et de l'image",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "product": "Sauce Labs Bike Light"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : sélection du nom et de l'image.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le nom et l'image ouvrent le même détail produit.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US2-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-001",
+    "user_story": "US3",
+    "objective": "Ajout d'un article",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : ajout d'un article.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'article apparaît dans le panier et le badge vaut 1.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US3-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-002",
+    "user_story": "US3",
+    "objective": "Panier à la limite haute de six articles",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 6
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : panier à la limite haute de six articles.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les six produits distincts sont présents et le badge vaut 6.",
+    "type": "positif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US3-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-003",
+    "user_story": "US3",
+    "objective": "Suppression du dernier article",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : suppression du dernier article.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le panier est vide et le badge est masqué ou vaut zéro selon l'interface.",
+    "type": "positif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US3-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-004",
+    "user_story": "US3",
+    "objective": "Suppression d'un article parmi plusieurs",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 2
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : suppression d'un article parmi plusieurs.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Un seul article est supprimé et le compteur diminue de un.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US3-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-005",
+    "user_story": "US3",
+    "objective": "État initial panier vide",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 0
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : état initial panier vide.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Aucun article ni badge positif n'est affiché.",
+    "type": "positif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US3-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-006",
+    "user_story": "US3",
+    "objective": "Persistance lors de la navigation",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : persistance lors de la navigation.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le contenu reste identique après un aller-retour catalogue/panier.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US3-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-007",
+    "user_story": "US3",
+    "objective": "Persistance après actualisation",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : persistance après actualisation.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le contenu reste cohérent après rechargement dans la session.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US3-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-008",
+    "user_story": "US3",
+    "objective": "Ajout rapide répété du même produit",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1,
+      "action": "double_click"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : ajout rapide répété du même produit.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le produit n'est pas compté plusieurs fois par une action unique d'ajout.",
+    "type": "négatif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US3-AC01",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-009",
+    "user_story": "US3",
+    "objective": "Panier vide et continuité d'achat",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 0
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : panier vide et continuité d'achat.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le panier vide n'affiche aucun article et permet de revenir au catalogue.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US3-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US3-010",
+    "user_story": "US3",
+    "objective": "Ajout depuis le détail produit",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "product": "Sauce Labs Backpack"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : ajout depuis le détail produit.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'article est ajouté une fois et le badge reflète le nouveau contenu.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US3-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-001",
+    "user_story": "US4",
+    "objective": "Prénom manquant",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "",
+      "last_name": "Test",
+      "postal_code": "1000"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : prénom manquant.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le checkout reste à l'étape 1 et signale le prénom obligatoire.",
+    "type": "négatif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US4-AC01",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-002",
+    "user_story": "US4",
+    "objective": "Nom manquant",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "QA",
+      "last_name": "",
+      "postal_code": "1000"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : nom manquant.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le checkout reste à l'étape 1 et signale le nom obligatoire.",
+    "type": "négatif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US4-AC01",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-003",
+    "user_story": "US4",
+    "objective": "Code postal manquant",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": ""
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : code postal manquant.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le checkout reste à l'étape 1 et signale le code postal obligatoire.",
+    "type": "négatif",
+    "design_technique": "Analyse des valeurs limites",
+    "acceptance_criterion": "US4-AC01",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-004",
+    "user_story": "US4",
+    "objective": "Trois champs absents",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "",
+      "last_name": "",
+      "postal_code": ""
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : trois champs absents.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La validation empêche la progression et identifie un champ requis.",
+    "type": "négatif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US4-AC01",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-005",
+    "user_story": "US4",
+    "objective": "Formulaire valide",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": "1000"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : formulaire valide.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'étape 2 s'ouvre avec les articles du panier.",
+    "type": "positif",
+    "design_technique": "Partition d'équivalence",
+    "acceptance_criterion": "US4-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-006",
+    "user_story": "US4",
+    "objective": "Articles identiques entre panier et récapitulatif",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 2
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : articles identiques entre panier et récapitulatif.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Les noms et quantités du récapitulatif correspondent au panier.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US4-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-007",
+    "user_story": "US4",
+    "objective": "Sous-total égal à la somme des lignes",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 2
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : sous-total égal à la somme des lignes.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le sous-total affiché correspond à la somme des prix des lignes.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US4-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-008",
+    "user_story": "US4",
+    "objective": "Total cohérent avec taxes affichées",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 2
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : total cohérent avec taxes affichées.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le total affiché est égal au sous-total plus les taxes affichées, à l'arrondi monétaire près.",
+    "type": "positif",
+    "design_technique": "Devinette d'erreur",
+    "acceptance_criterion": "US4-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-009",
+    "user_story": "US4",
+    "objective": "Confirmation de commande",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": "1000"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : confirmation de commande.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le message de confirmation de commande est affiché.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US4-AC04",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US4-010",
+    "user_story": "US4",
+    "objective": "Annulation avant confirmation",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "action": "cancel"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : annulation avant confirmation.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'utilisateur revient au panier sans commande terminée.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US4-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-001",
+    "user_story": "US5",
+    "objective": "Ouverture du menu latéral",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : ouverture du menu latéral.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le menu latéral s'ouvre et ses commandes sont visibles.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-002",
+    "user_story": "US5",
+    "objective": "Navigation All Items",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : navigation all items.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La commande All Items ramène au catalogue.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC01",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-003",
+    "user_story": "US5",
+    "objective": "Déconnexion",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : déconnexion.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'écran de connexion est affiché et la session est fermée.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-004",
+    "user_story": "US5",
+    "objective": "Accès direct au catalogue sans session",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "url": "/inventory.html"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : accès direct au catalogue sans session.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La page renvoie vers la connexion avec le message d'accès protégé observé.",
+    "type": "négatif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC04",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-005",
+    "user_story": "US5",
+    "objective": "Accès direct au panier sans session",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "url": "/cart.html"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : accès direct au panier sans session.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La page renvoie vers la connexion et signale l'accès protégé.",
+    "type": "négatif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC04",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-006",
+    "user_story": "US5",
+    "objective": "Accès direct au checkout sans session",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "url": "/checkout-step-one.html"
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : accès direct au checkout sans session.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La page renvoie vers la connexion et signale l'accès protégé.",
+    "type": "négatif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC04",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-007",
+    "user_story": "US5",
+    "objective": "Reset App State avec panier rempli",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : reset app state avec panier rempli.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Le panier est vidé après la commande Reset App State.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-008",
+    "user_story": "US5",
+    "objective": "Reset App State conserve la session",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {
+      "items": 1
+    },
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : reset app state conserve la session.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "L'utilisateur reste authentifié et peut revenir au catalogue.",
+    "type": "positif",
+    "design_technique": "Table de décision",
+    "acceptance_criterion": "US5-AC03",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-009",
+    "user_story": "US5",
+    "objective": "Retour navigateur après logout",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : retour navigateur après logout.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "Une page protégée n'est pas accessible après déconnexion.",
+    "type": "négatif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC02",
+    "suite": "functional",
+    "priority": "P1",
+    "status": "draft",
+    "review_notes": ""
+  },
+  {
+    "id": "TC-US5-010",
+    "user_story": "US5",
+    "objective": "Session après actualisation",
+    "preconditions": [
+      "Le site SauceDemo est disponible.",
+      "Le navigateur démarre dans un état propre."
+    ],
+    "test_data": {},
+    "steps": [
+      "Ouvrir la page ou le parcours concerné.",
+      "Exécuter le scénario : session après actualisation.",
+      "Vérifier le résultat attendu et l'état de la session."
+    ],
+    "expected_result": "La session authentifiée et la page courante restent cohérentes après actualisation.",
+    "type": "positif",
+    "design_technique": "Transition d'états",
+    "acceptance_criterion": "US5-AC02",
+    "suite": "functional",
+    "priority": "P2",
+    "status": "draft",
+    "review_notes": ""
+  }
+]

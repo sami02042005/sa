@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-test-automation-saucedemo/testcases.schema.json",
+  "title": "Cas de test SauceDemo",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "user_story",
+      "objective",
+      "preconditions",
+      "test_data",
+      "steps",
+      "expected_result",
+      "type",
+      "design_technique",
+      "acceptance_criterion",
+      "suite",
+      "priority",
+      "status",
+      "review_notes"
+    ],
+    "properties": {
+      "id": {"type": "string", "pattern": "^TC-US[1-5]-[0-9]{3}$"},
+      "user_story": {"type": "string", "enum": ["US1", "US2", "US3", "US4", "US5"]},
+      "objective": {"type": "string", "minLength": 5},
+      "preconditions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+      "test_data": {"type": "object"},
+      "steps": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+      "expected_result": {"type": "string", "minLength": 5},
+      "type": {"type": "string", "enum": ["positif", "négatif"]},
+      "design_technique": {
+        "type": "string",
+        "enum": [
+          "Partition d'équivalence",
+          "Analyse des valeurs limites",
+          "Table de décision",
+          "Transition d'états",
+          "Devinette d'erreur"
+        ]
+      },
+      "acceptance_criterion": {"type": "string", "pattern": "^US[1-5]-AC[0-9]{2}$"},
+      "suite": {"type": "string", "enum": ["functional", "cross_browser", "responsive", "performance"]},
+      "priority": {"type": "string", "enum": ["P1", "P2", "P3"]},
+      "status": {"type": "string", "enum": ["draft", "validated"]},
+      "review_notes": {"type": "string"}
+    }
+  }
+}

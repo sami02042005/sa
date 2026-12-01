@@ -1,0 +1,36 @@
+{
+  "provider": "mock",
+  "cases_generated": 50,
+  "stories": [
+    {
+      "user_story": "US1",
+      "attempts": 1,
+      "repair_errors": [],
+      "generated": 10
+    },
+    {
+      "user_story": "US2",
+      "attempts": 1,
+      "repair_errors": [],
+      "generated": 10
+    },
+    {
+      "user_story": "US3",
+      "attempts": 1,
+      "repair_errors": [],
+      "generated": 10
+    },
+    {
+      "user_story": "US4",
+      "attempts": 1,
+      "repair_errors": [],
+      "generated": 10
+    },
+    {
+      "user_story": "US5",
+      "attempts": 1,
+      "repair_errors": [],
+      "generated": 10
+    }
+  ]
+}

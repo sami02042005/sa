@@ -1,0 +1,21 @@
+﻿user_story,criterion_id,criterion,test_case_ids,coverage
+US1,US1-AC01,je suis authentifié et le catalogue des produits est affiché.,TC-US1-001;TC-US1-010,couvert
+US1,US1-AC02,"la connexion est refusée, je reste sur l'écran de connexion et un message explicite indique le premier champ obligatoire manquant.",TC-US1-003;TC-US1-004,couvert
+US1,US1-AC03,la connexion est refusée et le message d'erreur de correspondance des identifiants est affiché.,TC-US1-002;TC-US1-006;TC-US1-007;TC-US1-008;TC-US1-009,couvert
+US1,US1-AC04,l'accès est refusé et un message indique que le compte est verrouillé.,TC-US1-005,couvert
+US2,US2-AC01,"les produits présentent leur nom, leur prix et un accès à leur détail.",TC-US2-001,couvert
+US2,US2-AC02,les produits sont ordonnés respectivement de A à Z ou de Z à A.,TC-US2-002;TC-US2-003;TC-US2-008,couvert
+US2,US2-AC03,les produits sont ordonnés respectivement du moins cher au plus cher ou du plus cher au moins cher.,TC-US2-004;TC-US2-005;TC-US2-009,couvert
+US2,US2-AC04,la page détail correspond au produit choisi et le retour ramène au catalogue.,TC-US2-006;TC-US2-007;TC-US2-010,couvert
+US3,US3-AC01,le produit apparaît dans le panier et le badge reflète la quantité totale.,TC-US3-001;TC-US3-008;TC-US3-010,couvert
+US3,US3-AC02,le produit disparaît et le badge est décrémenté; il est absent lorsque le panier redevient vide.,TC-US3-003;TC-US3-004,couvert
+US3,US3-AC03,le contenu reste cohérent pendant la session.,TC-US3-006;TC-US3-007,couvert
+US3,US3-AC04,"l'état vide, l'article unique ou les six articles sont représentés sans erreur et avec le bon compteur.",TC-US3-002;TC-US3-005;TC-US3-009,couvert
+US4,US4-AC01,je reste à l'étape 1 et un message identifie le premier champ obligatoire manquant.,TC-US4-001;TC-US4-002;TC-US4-003;TC-US4-004,couvert
+US4,US4-AC02,l'étape 2 récapitule les mêmes articles et leurs quantités.,TC-US4-005;TC-US4-006;TC-US4-010,couvert
+US4,US4-AC03,"le sous-total correspond aux articles, les taxes sont affichées et le total est égal au sous-total plus taxes.",TC-US4-007;TC-US4-008,couvert
+US4,US4-AC04,une confirmation de commande est affichée et le flux arrive à l'état terminé.,TC-US4-009,couvert
+US5,US5-AC01,les actions de navigation et de session sont visibles et utilisables.,TC-US5-001;TC-US5-002,couvert
+US5,US5-AC02,je reviens à la connexion et une page protégée ne reste pas accessible sans nouvelle authentification.,TC-US5-003;TC-US5-009;TC-US5-010,couvert
+US5,US5-AC03,l'état du panier est réinitialisé conformément au comportement observé de l'application.,TC-US5-007;TC-US5-008,couvert
+US5,US5-AC04,je suis renvoyé vers l'écran de connexion et l'accès protégé est signalé.,TC-US5-004;TC-US5-005;TC-US5-006,couvert
