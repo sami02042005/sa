@@ -14,7 +14,7 @@ VIEWPORTS = [(375, 667), (768, 1024), (1366, 768), (1920, 1080)]
 @pytest.mark.responsive
 @pytest.mark.tc("TC-US5-001")
 @pytest.mark.parametrize("viewport", VIEWPORTS, ids=["mobile-375", "tablet-768", "laptop-1366", "desktop-1920"])
-def test_responsive_menu_contenu_et_debordement(driver, base_url, viewport, case_data):
+def test_TC_US5_001_responsive_menu_contenu_et_debordement(driver, base_url, viewport, case_data):
     case_data("TC-US5-001")
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()

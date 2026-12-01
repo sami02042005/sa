@@ -111,7 +111,7 @@ def test_TC_US3_007_persistance_apres_refresh(inventory, case_data):
 @pytest.mark.tc("TC-US3-008")
 def test_TC_US3_008_double_clic_ne_cree_pas_de_doublon(inventory, case_data):
     case = case_data("TC-US3-008")
-    product = inventory.product_names()[0]
+    product = case["test_data"]["product"]
     inventory.double_click_add_product(product)
     # Le contrôle porte sur l'absence de quantité dupliquée; le comportement exact
     # du double-clic (bouton Add/Remove) est un point à confirmer sur le site réel.

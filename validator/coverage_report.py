@@ -43,7 +43,7 @@ def write_coverage_matrix(
     rows = build_coverage_rows(story_document["user_stories"], cases)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["user_story", "criterion_id", "criterion", "test_case_ids", "coverage"])
+        writer = csv.DictWriter(stream, fieldnames=["user_story", "criterion_id", "criterion", "test_case_ids", "coverage"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return rows

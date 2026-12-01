@@ -14,7 +14,7 @@ BROWSERS = ["chrome", "firefox", "edge"]
 @pytest.mark.cross_browser
 @pytest.mark.tc("TC-US1-001")
 @pytest.mark.parametrize("browser", BROWSERS)
-def test_cross_browser_login_valide(driver, browser, base_url, case_data):
+def test_TC_US1_001_cross_browser_login_valide(driver, browser, base_url, case_data):
     case = case_data("TC-US1-001")
     LoginPage(driver, base_url).open().login(case["test_data"]["username"], case["test_data"]["password"])
     inventory = InventoryPage(driver, base_url).wait_loaded()
@@ -24,7 +24,7 @@ def test_cross_browser_login_valide(driver, browser, base_url, case_data):
 @pytest.mark.cross_browser
 @pytest.mark.tc("TC-US3-001")
 @pytest.mark.parametrize("browser", BROWSERS)
-def test_cross_browser_ajout_panier(driver, browser, base_url, case_data):
+def test_TC_US3_001_cross_browser_ajout_panier(driver, browser, base_url, case_data):
     case = case_data("TC-US3-001")
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()
@@ -38,7 +38,7 @@ def test_cross_browser_ajout_panier(driver, browser, base_url, case_data):
 @pytest.mark.cross_browser
 @pytest.mark.tc("TC-US4-009")
 @pytest.mark.parametrize("browser", BROWSERS)
-def test_cross_browser_checkout_confirmation(driver, browser, base_url, case_data):
+def test_TC_US4_009_cross_browser_checkout_confirmation(driver, browser, base_url, case_data):
     case = case_data("TC-US4-009")["test_data"]
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()

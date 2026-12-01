@@ -25,9 +25,9 @@ def _begin_checkout(driver, base_url):
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US1-001")
-def test_navigation_timing_sous_le_seuil_configure(driver, base_url, case_data):
-    case_data("TC-US1-001")
-    LoginPage(driver, base_url).open().login(settings.username, settings.password)
+def test_TC_US1_001_navigation_timing_sous_le_seuil_configure(driver, base_url, case_data):
+    credentials = case_data("TC-US1-001")["test_data"]
+    LoginPage(driver, base_url).open().login(credentials["username"], credentials["password"])
     InventoryPage(driver, base_url).wait_loaded()
     elapsed_ms = navigation_load_time_ms(driver)
     assert elapsed_ms <= settings.page_load_threshold_ms, (
@@ -38,7 +38,7 @@ def test_navigation_timing_sous_le_seuil_configure(driver, base_url, case_data):
 @pytest.mark.functional
 @pytest.mark.performance
 @pytest.mark.tc("TC-US1-011")
-def test_performance_glitch_user_delai_etendu(driver, base_url, case_data):
+def test_TC_US1_011_performance_glitch_user_delai_etendu(driver, base_url, case_data):
     data = case_data("TC-US1-011")["test_data"]
     LoginPage(driver, base_url).open().login(data["username"], data["password"])
     heading = WebDriverWait(driver, 40).until(
@@ -50,12 +50,12 @@ def test_performance_glitch_user_delai_etendu(driver, base_url, case_data):
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US1-001")
-def test_dix_connexions_deconnexion_consecutives(driver, base_url, case_data):
-    case_data("TC-US1-001")
+def test_TC_US1_001_dix_connexions_deconnexion_consecutives(driver, base_url, case_data):
+    credentials = case_data("TC-US1-001")["test_data"]
     login = LoginPage(driver, base_url)
     for _ in range(10):
         login.open()
-        login.login(settings.username, settings.password)
+        login.login(credentials["username"], credentials["password"])
         InventoryPage(driver, base_url).wait_loaded()
         MenuPage(driver, base_url).open_menu()
         MenuPage(driver, base_url).logout()
@@ -64,17 +64,17 @@ def test_dix_connexions_deconnexion_consecutives(driver, base_url, case_data):
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US3-008")
-def test_double_clic_rapide_sur_ajout_ne_duplique_pas(driver, base_url, case_data):
-    case_data("TC-US3-008")
+def test_TC_US3_008_double_clic_rapide_sur_ajout_ne_duplique_pas(driver, base_url, case_data):
+    product = case_data("TC-US3-008")["test_data"]["product"]
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()
-    inventory.double_click_add_product(inventory.product_names()[0])
+    inventory.double_click_add_product(product)
     assert inventory.cart_count() == 1
 
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US4-005")
-def test_refresh_pendant_checkout_conserve_une_page_coherente(driver, base_url, case_data):
+def test_TC_US4_005_refresh_pendant_checkout_conserve_une_page_coherente(driver, base_url, case_data):
     case_data("TC-US4-005")
     checkout = _begin_checkout(driver, base_url)
     driver.refresh()
@@ -85,7 +85,7 @@ def test_refresh_pendant_checkout_conserve_une_page_coherente(driver, base_url, 
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US3-006")
-def test_retour_navigateur_checkout_vers_panier(driver, base_url, case_data):
+def test_TC_US3_006_retour_navigateur_checkout_vers_panier(driver, base_url, case_data):
     case_data("TC-US3-006")
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()
@@ -101,7 +101,7 @@ def test_retour_navigateur_checkout_vers_panier(driver, base_url, case_data):
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US5-004")
-def test_url_inventaire_directe_sans_login_est_protegee(driver, base_url, case_data):
+def test_TC_US5_004_url_inventaire_directe_sans_login_est_protegee(driver, base_url, case_data):
     case = case_data("TC-US5-004")
     driver.get(f"{base_url}{case['test_data']['url']}")
     login = LoginPage(driver, base_url)
@@ -110,9 +110,9 @@ def test_url_inventaire_directe_sans_login_est_protegee(driver, base_url, case_d
 
 @pytest.mark.performance
 @pytest.mark.tc("TC-US5-010")
-def test_session_standard_apres_refresh(driver, base_url, case_data):
-    case_data("TC-US5-010")
-    LoginPage(driver, base_url).open().login(settings.username, settings.password)
+def test_TC_US5_010_session_standard_apres_refresh(driver, base_url, case_data):
+    credentials = case_data("TC-US5-010")["test_data"]
+    LoginPage(driver, base_url).open().login(credentials["username"], credentials["password"])
     inventory = InventoryPage(driver, base_url).wait_loaded()
     driver.refresh()
     assert inventory.wait_loaded().heading_text() == "Products"

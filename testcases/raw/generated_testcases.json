@@ -744,7 +744,8 @@
     ],
     "test_data": {
       "items": 1,
-      "action": "double_click"
+      "action": "double_click",
+      "product": "Sauce Labs Backpack"
     },
     "steps": [
       "Ouvrir la page ou le parcours concerné.",
@@ -954,7 +955,10 @@
       "Le navigateur démarre dans un état propre."
     ],
     "test_data": {
-      "items": 2
+      "items": 2,
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": "1000"
     },
     "steps": [
       "Ouvrir la page ou le parcours concerné.",
@@ -979,7 +983,10 @@
       "Le navigateur démarre dans un état propre."
     ],
     "test_data": {
-      "items": 2
+      "items": 2,
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": "1000"
     },
     "steps": [
       "Ouvrir la page ou le parcours concerné.",
@@ -1004,7 +1011,10 @@
       "Le navigateur démarre dans un état propre."
     ],
     "test_data": {
-      "items": 2
+      "items": 2,
+      "first_name": "QA",
+      "last_name": "Test",
+      "postal_code": "1000"
     },
     "steps": [
       "Ouvrir la page ou le parcours concerné.",
@@ -1297,7 +1307,10 @@
       "Le site SauceDemo est disponible.",
       "Le navigateur démarre dans un état propre."
     ],
-    "test_data": {},
+    "test_data": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
     "steps": [
       "Ouvrir la page ou le parcours concerné.",
       "Exécuter le scénario : session après actualisation.",

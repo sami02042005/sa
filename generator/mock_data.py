@@ -42,7 +42,7 @@ _SCENARIOS: dict[str, list[dict[str, Any]]] = {
         ("État initial panier vide", "positif", "Analyse des valeurs limites", "US3-AC04", {"items": 0}, "Aucun article ni badge positif n'est affiché."),
         ("Persistance lors de la navigation", "positif", "Transition d'états", "US3-AC03", {"items": 1}, "Le contenu reste identique après un aller-retour catalogue/panier."),
         ("Persistance après actualisation", "positif", "Transition d'états", "US3-AC03", {"items": 1}, "Le contenu reste cohérent après rechargement dans la session."),
-        ("Ajout rapide répété du même produit", "négatif", "Devinette d'erreur", "US3-AC01", {"items": 1, "action": "double_click"}, "Le produit n'est pas compté plusieurs fois par une action unique d'ajout."),
+        ("Ajout rapide répété du même produit", "négatif", "Devinette d'erreur", "US3-AC01", {"items": 1, "action": "double_click", "product": "Sauce Labs Backpack"}, "Le produit n'est pas compté plusieurs fois par une action unique d'ajout."),
         ("Panier vide et continuité d'achat", "positif", "Transition d'états", "US3-AC04", {"items": 0}, "Le panier vide n'affiche aucun article et permet de revenir au catalogue."),
         ("Ajout depuis le détail produit", "positif", "Transition d'états", "US3-AC01", {"product": "Sauce Labs Backpack"}, "L'article est ajouté une fois et le badge reflète le nouveau contenu."),
     ],
@@ -52,9 +52,9 @@ _SCENARIOS: dict[str, list[dict[str, Any]]] = {
         ("Code postal manquant", "négatif", "Analyse des valeurs limites", "US4-AC01", {"first_name": "QA", "last_name": "Test", "postal_code": ""}, "Le checkout reste à l'étape 1 et signale le code postal obligatoire."),
         ("Trois champs absents", "négatif", "Table de décision", "US4-AC01", {"first_name": "", "last_name": "", "postal_code": ""}, "La validation empêche la progression et identifie un champ requis."),
         ("Formulaire valide", "positif", "Partition d'équivalence", "US4-AC02", {"first_name": "QA", "last_name": "Test", "postal_code": "1000"}, "L'étape 2 s'ouvre avec les articles du panier."),
-        ("Articles identiques entre panier et récapitulatif", "positif", "Transition d'états", "US4-AC02", {"items": 2}, "Les noms et quantités du récapitulatif correspondent au panier."),
-        ("Sous-total égal à la somme des lignes", "positif", "Table de décision", "US4-AC03", {"items": 2}, "Le sous-total affiché correspond à la somme des prix des lignes."),
-        ("Total cohérent avec taxes affichées", "positif", "Devinette d'erreur", "US4-AC03", {"items": 2}, "Le total affiché est égal au sous-total plus les taxes affichées, à l'arrondi monétaire près."),
+        ("Articles identiques entre panier et récapitulatif", "positif", "Transition d'états", "US4-AC02", {"items": 2, "first_name": "QA", "last_name": "Test", "postal_code": "1000"}, "Les noms et quantités du récapitulatif correspondent au panier."),
+        ("Sous-total égal à la somme des lignes", "positif", "Table de décision", "US4-AC03", {"items": 2, "first_name": "QA", "last_name": "Test", "postal_code": "1000"}, "Le sous-total affiché correspond à la somme des prix des lignes."),
+        ("Total cohérent avec taxes affichées", "positif", "Devinette d'erreur", "US4-AC03", {"items": 2, "first_name": "QA", "last_name": "Test", "postal_code": "1000"}, "Le total affiché est égal au sous-total plus les taxes affichées, à l'arrondi monétaire près."),
         ("Confirmation de commande", "positif", "Transition d'états", "US4-AC04", {"first_name": "QA", "last_name": "Test", "postal_code": "1000"}, "Le message de confirmation de commande est affiché."),
         ("Annulation avant confirmation", "positif", "Transition d'états", "US4-AC02", {"action": "cancel"}, "L'utilisateur revient au panier sans commande terminée."),
     ],
@@ -68,13 +68,13 @@ _SCENARIOS: dict[str, list[dict[str, Any]]] = {
         ("Reset App State avec panier rempli", "positif", "Transition d'états", "US5-AC03", {"items": 1}, "Le panier est vidé après la commande Reset App State."),
         ("Reset App State conserve la session", "positif", "Table de décision", "US5-AC03", {"items": 1}, "L'utilisateur reste authentifié et peut revenir au catalogue."),
         ("Retour navigateur après logout", "négatif", "Transition d'états", "US5-AC02", {}, "Une page protégée n'est pas accessible après déconnexion."),
-        ("Session après actualisation", "positif", "Transition d'états", "US5-AC02", {}, "La session authentifiée et la page courante restent cohérentes après actualisation."),
+        ("Session après actualisation", "positif", "Transition d'états", "US5-AC02", {"username": "standard_user", "password": "secret_sauce"}, "La session authentifiée et la page courante restent cohérentes après actualisation."),
     ],
 }
 
 
 def cases_for_story(story: dict[str, Any]) -> list[dict[str, Any]]:
-    """Construit dix cas déterministes avec le format commun du générateur mock."""
+    """Construit 8 à 12 cas déterministes avec le format commun du générateur mock."""
     story_id = story["id"]
     scenarios = _SCENARIOS.get(story_id)
     if scenarios is None:

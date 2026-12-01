@@ -80,9 +80,9 @@ def test_TC_US4_005_formulaire_valide_ouvre_overview(driver, base_url, case_data
 @pytest.mark.functional
 @pytest.mark.tc("TC-US4-006")
 def test_TC_US4_006_articles_identiques_au_panier(driver, base_url, case_data):
-    case_data("TC-US4-006")
-    checkout, expected_products = _checkout_step_one(driver, base_url, products_count=2)
-    checkout.fill_information("QA", "Test", "1000")
+    data = case_data("TC-US4-006")["test_data"]
+    checkout, expected_products = _checkout_step_one(driver, base_url, products_count=data["items"])
+    checkout.fill_information(data["first_name"], data["last_name"], data["postal_code"])
     checkout.continue_to_overview()
     assert checkout.summary_item_names() == expected_products
     assert checkout.summary_quantities() == [1, 1]
@@ -91,19 +91,19 @@ def test_TC_US4_006_articles_identiques_au_panier(driver, base_url, case_data):
 @pytest.mark.functional
 @pytest.mark.tc("TC-US4-007")
 def test_TC_US4_007_sous_total_somme_des_lignes(driver, base_url, case_data):
-    case_data("TC-US4-007")
+    data = case_data("TC-US4-007")["test_data"]
     inventory = InventoryPage(driver, base_url)
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory.wait_loaded()
-    products = inventory.product_names()[:2]
-    expected_prices = [price for price in inventory.product_prices()[:2]]
+    products = inventory.product_names()[:data["items"]]
+    expected_prices = inventory.product_prices()[:data["items"]]
     for product in products:
         inventory.add_product(product)
     inventory.open_cart()
     cart = CartPage(driver, base_url).wait_loaded()
     cart.checkout()
     checkout = CheckoutPage(driver, base_url).wait_step_one()
-    checkout.fill_information("QA", "Test", "1000")
+    checkout.fill_information(data["first_name"], data["last_name"], data["postal_code"])
     checkout.continue_to_overview()
     assert checkout.subtotal() == sum(expected_prices, Decimal("0.00"))
 
@@ -111,9 +111,9 @@ def test_TC_US4_007_sous_total_somme_des_lignes(driver, base_url, case_data):
 @pytest.mark.functional
 @pytest.mark.tc("TC-US4-008")
 def test_TC_US4_008_total_egal_sous_total_plus_taxes(driver, base_url, case_data):
-    case_data("TC-US4-008")
-    checkout, _ = _checkout_step_one(driver, base_url, products_count=2)
-    checkout.fill_information("QA", "Test", "1000")
+    data = case_data("TC-US4-008")["test_data"]
+    checkout, _ = _checkout_step_one(driver, base_url, products_count=data["items"])
+    checkout.fill_information(data["first_name"], data["last_name"], data["postal_code"])
     checkout.continue_to_overview()
     assert checkout.total() == checkout.subtotal() + checkout.tax()
 

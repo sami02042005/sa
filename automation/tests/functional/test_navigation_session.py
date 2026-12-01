@@ -1,9 +1,7 @@
 """Scénarios fonctionnels menu, logout, protection des routes et reset."""
 
 import pytest
-from selenium.webdriver.common.by import By
 
-from automation.pages.cart_page import CartPage
 from automation.pages.inventory_page import InventoryPage
 from automation.pages.login_page import LoginPage
 from automation.pages.menu_page import MenuPage
@@ -128,8 +126,8 @@ def test_TC_US5_009_retour_apres_logout_ne_revele_pas_le_catalogue(driver, base_
 @pytest.mark.functional
 @pytest.mark.tc("TC-US5-010")
 def test_TC_US5_010_session_apres_actualisation(driver, base_url, case_data):
-    case_data("TC-US5-010")
-    LoginPage(driver, base_url).open().login(settings.username, settings.password)
+    credentials = case_data("TC-US5-010")["test_data"]
+    LoginPage(driver, base_url).open().login(credentials["username"], credentials["password"])
     inventory = InventoryPage(driver, base_url).wait_loaded()
     driver.refresh()
     inventory.wait_loaded()
