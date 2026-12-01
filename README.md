@@ -14,7 +14,7 @@ cp .env.example .env
 # 4. Générer, valider, exécuter les suites et analyser les résultats
 python main.py all
 # 5. Ouvrir le rapport HTML produit par pytest
-python -c "from pathlib import Path; print(Path('reports/test-report.html').resolve())"
+python -c "import webbrowser; from pathlib import Path; webbrowser.open(Path('reports/test-report.html').resolve().as_uri())"
 ```
 
 Sous Windows, activez l'environnement avec `.venv\\Scripts\\activate` et copiez le modèle avec `copy .env.example .env`.
@@ -36,7 +36,7 @@ Les marqueurs pytest directs sont également disponibles : `pytest -m functional
 
 ## Configuration LLM et secrets
 
-Le mode `LLM_PROVIDER=mock` génère un jeu déterministe sans réseau et sans clé API. Les adaptateurs Gemini, Mistral, Groq et OpenAI lisent leurs secrets depuis `.env` (`GEMINI_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`). Ne collez aucune clé dans le code, les rapports ou Git. `.env` est ignoré; `.env.example` ne contient que des valeurs vides.
+Le mode `LLM_PROVIDER=mock` génère un jeu déterministe sans réseau et sans clé API. Les adaptateurs Gemini, Mistral, Groq et OpenAI lisent leurs secrets depuis `.env` (`GEMINI_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`). Ne collez aucune clé dans le code, les rapports ou Git. `.env` est ignoré; les valeurs de clés API dans `.env.example` sont vides.
 
 ## Navigateurs
 

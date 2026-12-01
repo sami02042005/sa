@@ -17,5 +17,5 @@ US4,US4-AC03,"le sous-total correspond aux articles, les taxes sont affichées e
 US4,US4-AC04,une confirmation de commande est affichée et le flux arrive à l'état terminé.,TC-US4-009,couvert
 US5,US5-AC01,les actions de navigation et de session sont visibles et utilisables.,TC-US5-001;TC-US5-002,couvert
 US5,US5-AC02,je reviens à la connexion et une page protégée ne reste pas accessible sans nouvelle authentification.,TC-US5-003;TC-US5-009;TC-US5-010,couvert
-US5,US5-AC03,l'état du panier est réinitialisé conformément au comportement observé de l'application.,TC-US5-007;TC-US5-008,couvert
+US5,US5-AC03,"l'état du panier est réinitialisé selon le comportement attendu, à confirmer sur le site réel.",TC-US5-007;TC-US5-008,couvert
 US5,US5-AC04,je suis renvoyé vers l'écran de connexion et l'accès protégé est signalé.,TC-US5-004;TC-US5-005;TC-US5-006,couvert

@@ -207,7 +207,7 @@
           "id": "US5-AC03",
           "given": "un panier non vide",
           "when": "je sélectionne Reset App State",
-          "then": "l'état du panier est réinitialisé conformément au comportement observé de l'application."
+          "then": "l'état du panier est réinitialisé selon le comportement attendu, à confirmer sur le site réel."
         },
         {
           "id": "US5-AC04",
