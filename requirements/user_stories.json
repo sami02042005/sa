@@ -1,0 +1,229 @@
+{
+  "application": {
+    "name": "Swag Labs (SauceDemo)",
+    "url": "https://www.saucedemo.com/",
+    "observation_date": "2026-12-01",
+    "observation_method": "Consultation de la page publique et de routes protégées sans authentification. Les parcours authentifiés n'ont pas été exécutés dans ce sandbox, faute de navigateur installé.",
+    "observations_confirmees": [
+      {
+        "url": "https://www.saucedemo.com/",
+        "resultat": "La page indique les comptes standard_user, locked_out_user, problem_user, performance_glitch_user, error_user et visual_user, ainsi que le mot de passe partagé secret_sauce."
+      },
+      {
+        "url": "https://www.saucedemo.com/inventory.html",
+        "resultat": "Sans session, redirection vers l'écran de connexion avec le message : Epic sadface: You can only access '/inventory.html' when you are logged in."
+      },
+      {
+        "url": "https://www.saucedemo.com/cart.html",
+        "resultat": "Sans session, redirection vers l'écran de connexion avec le message : Epic sadface: You can only access '/cart.html' when you are logged in."
+      },
+      {
+        "url": "https://www.saucedemo.com/checkout-step-one.html",
+        "resultat": "Sans session, redirection vers l'écran de connexion avec le message : Epic sadface: You can only access '/checkout-step-one.html' when you are logged in."
+      }
+    ],
+    "verification_a_completer": "Les parcours nécessitant une interaction (authentification, catalogue, panier, checkout, menu et responsive) doivent être confirmés par Selenium sur un navigateur installé avant de considérer leurs résultats comme observés."
+  },
+  "state_diagram": "stateDiagram-v2\n    [*] --> Deconnecte\n    Deconnecte --> Connecte: authentification valide\n    Connecte --> PanierNonVide: ajout d'un article\n    PanierNonVide --> Connecte: suppression du dernier article\n    PanierNonVide --> CheckoutEtape1: checkout\n    CheckoutEtape1 --> CheckoutEtape2: formulaire valide\n    CheckoutEtape1 --> PanierNonVide: annuler\n    CheckoutEtape2 --> PanierNonVide: annuler\n    CheckoutEtape2 --> Termine: terminer la commande\n    Termine --> Deconnecte: logout / nouvelle session",
+  "user_stories": [
+    {
+      "id": "US1",
+      "titre": "Authentification",
+      "user_story": "En tant que client, je veux me connecter avec mes identifiants afin d'accéder au catalogue et à mon panier.",
+      "acceptance_criteria": [
+        {
+          "id": "US1-AC01",
+          "given": "un compte standard_user actif et le mot de passe secret_sauce",
+          "when": "je soumets le formulaire de connexion",
+          "then": "je suis authentifié et le catalogue des produits est affiché."
+        },
+        {
+          "id": "US1-AC02",
+          "given": "un nom d'utilisateur ou un mot de passe absent",
+          "when": "je soumets le formulaire",
+          "then": "la connexion est refusée, je reste sur l'écran de connexion et un message explicite indique le premier champ obligatoire manquant."
+        },
+        {
+          "id": "US1-AC03",
+          "given": "des identifiants inconnus ou un mot de passe incorrect",
+          "when": "je soumets le formulaire",
+          "then": "la connexion est refusée et le message d'erreur de correspondance des identifiants est affiché."
+        },
+        {
+          "id": "US1-AC04",
+          "given": "le compte locked_out_user et le mot de passe secret_sauce",
+          "when": "je tente de me connecter",
+          "then": "l'accès est refusé et un message indique que le compte est verrouillé."
+        }
+      ],
+      "constraints": [
+        "L'application est accessible à https://www.saucedemo.com/.",
+        "Les comptes de démonstration partagent le mot de passe secret_sauce.",
+        "Les sélecteurs d'automatisation privilégient les attributs data-test."
+      ],
+      "business_rules": [
+        "Aucune session ne doit être créée après une authentification invalide.",
+        "Les champs username et password sont obligatoires.",
+        "Un compte verrouillé ne peut pas ouvrir le catalogue."
+      ]
+    },
+    {
+      "id": "US2",
+      "titre": "Catalogue produits",
+      "user_story": "En tant que client connecté, je veux parcourir, trier et consulter les produits afin de choisir un article en connaissance de cause.",
+      "acceptance_criteria": [
+        {
+          "id": "US2-AC01",
+          "given": "une session standard authentifiée",
+          "when": "j'ouvre la page du catalogue",
+          "then": "les produits présentent leur nom, leur prix et un accès à leur détail."
+        },
+        {
+          "id": "US2-AC02",
+          "given": "le catalogue affiché",
+          "when": "je sélectionne le tri par nom croissant ou décroissant",
+          "then": "les produits sont ordonnés respectivement de A à Z ou de Z à A."
+        },
+        {
+          "id": "US2-AC03",
+          "given": "le catalogue affiché",
+          "when": "je sélectionne le tri par prix croissant ou décroissant",
+          "then": "les produits sont ordonnés respectivement du moins cher au plus cher ou du plus cher au moins cher."
+        },
+        {
+          "id": "US2-AC04",
+          "given": "un produit du catalogue",
+          "when": "je sélectionne son nom ou son image puis reviens en arrière",
+          "then": "la page détail correspond au produit choisi et le retour ramène au catalogue."
+        }
+      ],
+      "constraints": [
+        "Le catalogue de démonstration comporte six produits.",
+        "Les comparaisons de prix sont numériques et non lexicographiques."
+      ],
+      "business_rules": [
+        "Changer le tri ne modifie ni le prix ni l'identité des produits.",
+        "Un détail ouvert depuis le catalogue doit identifier le même produit."
+      ]
+    },
+    {
+      "id": "US3",
+      "titre": "Panier",
+      "user_story": "En tant que client connecté, je veux ajouter et supprimer des produits du panier afin de préparer ma commande.",
+      "acceptance_criteria": [
+        {
+          "id": "US3-AC01",
+          "given": "un panier vide et un produit disponible",
+          "when": "j'ajoute ce produit",
+          "then": "le produit apparaît dans le panier et le badge reflète la quantité totale."
+        },
+        {
+          "id": "US3-AC02",
+          "given": "un ou plusieurs produits dans le panier",
+          "when": "je supprime un produit",
+          "then": "le produit disparaît et le badge est décrémenté; il est absent lorsque le panier redevient vide."
+        },
+        {
+          "id": "US3-AC03",
+          "given": "un panier alimenté",
+          "when": "je navigue entre le catalogue et le panier ou actualise la page",
+          "then": "le contenu reste cohérent pendant la session."
+        },
+        {
+          "id": "US3-AC04",
+          "given": "un panier contenant zéro, un ou six produits distincts",
+          "when": "j'ouvre le panier",
+          "then": "l'état vide, l'article unique ou les six articles sont représentés sans erreur et avec le bon compteur."
+        }
+      ],
+      "constraints": [
+        "Le catalogue de démonstration fournit six produits distincts.",
+        "Les cas limites à couvrir sont 0, 1 et 6 articles.",
+        "La persistance visée concerne la navigation et l'actualisation dans la session courante; elle doit être vérifiée sur le site."
+      ],
+      "business_rules": [
+        "Une action d'ajout/suppression met à jour le badge et la liste du panier de façon cohérente.",
+        "La suppression du dernier article fait revenir le panier à l'état vide."
+      ]
+    },
+    {
+      "id": "US4",
+      "titre": "Checkout",
+      "user_story": "En tant que client ayant un panier non vide, je veux renseigner mes coordonnées et vérifier le récapitulatif afin de confirmer ma commande.",
+      "acceptance_criteria": [
+        {
+          "id": "US4-AC01",
+          "given": "un panier non vide et le formulaire de checkout étape 1",
+          "when": "je soumets un formulaire où prénom, nom ou code postal manque",
+          "then": "je reste à l'étape 1 et un message identifie le premier champ obligatoire manquant."
+        },
+        {
+          "id": "US4-AC02",
+          "given": "un panier non vide et les trois champs obligatoires renseignés",
+          "when": "je continue le checkout",
+          "then": "l'étape 2 récapitule les mêmes articles et leurs quantités."
+        },
+        {
+          "id": "US4-AC03",
+          "given": "le récapitulatif de commande",
+          "when": "je vérifie les montants",
+          "then": "le sous-total correspond aux articles, les taxes sont affichées et le total est égal au sous-total plus taxes."
+        },
+        {
+          "id": "US4-AC04",
+          "given": "un récapitulatif correct",
+          "when": "je termine la commande",
+          "then": "une confirmation de commande est affichée et le flux arrive à l'état terminé."
+        }
+      ],
+      "constraints": [
+        "Les champs prénom, nom et code postal sont obligatoires.",
+        "Le calcul attendu doit être dérivé des montants affichés par l'application; aucun taux de taxe n'est supposé dans le test."
+      ],
+      "business_rules": [
+        "Le checkout exige un panier non vide.",
+        "Le total affiché doit être cohérent avec le sous-total et les taxes affichées.",
+        "Une commande terminée affiche une confirmation."
+      ]
+    },
+    {
+      "id": "US5",
+      "titre": "Navigation et session",
+      "user_story": "En tant que client, je veux utiliser le menu, réinitialiser l'état de l'application et fermer ma session afin de contrôler mon parcours.",
+      "acceptance_criteria": [
+        {
+          "id": "US5-AC01",
+          "given": "une session authentifiée",
+          "when": "j'ouvre le menu latéral",
+          "then": "les actions de navigation et de session sont visibles et utilisables."
+        },
+        {
+          "id": "US5-AC02",
+          "given": "une session authentifiée",
+          "when": "je me déconnecte",
+          "then": "je reviens à la connexion et une page protégée ne reste pas accessible sans nouvelle authentification."
+        },
+        {
+          "id": "US5-AC03",
+          "given": "un panier non vide",
+          "when": "je sélectionne Reset App State",
+          "then": "l'état du panier est réinitialisé conformément au comportement observé de l'application."
+        },
+        {
+          "id": "US5-AC04",
+          "given": "aucune session authentifiée",
+          "when": "j'accède directement à /inventory.html, /cart.html ou /checkout-step-one.html",
+          "then": "je suis renvoyé vers l'écran de connexion et l'accès protégé est signalé."
+        }
+      ],
+      "constraints": [
+        "Les routes protégées doivent être vérifiées sans authentification.",
+        "Le reset et le comportement du bouton retour doivent être testés dans un navigateur."
+      ],
+      "business_rules": [
+        "Le logout invalide l'accès aux pages protégées.",
+        "Le reset d'application doit supprimer l'état transitoire du panier sans créer de commande."
+      ]
+    }
+  ]
+}
