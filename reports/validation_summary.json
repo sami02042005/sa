@@ -1,0 +1,10 @@
+{
+  "generated": 52,
+  "validated": 52,
+  "rejected": 0,
+  "corrected": 0,
+  "status": "ok",
+  "errors": [],
+  "output_json": "testcases/validated/testcases.json",
+  "output_csv": "testcases/validated/testcases.csv"
+}

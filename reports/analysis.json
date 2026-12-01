@@ -1,0 +1,124 @@
+{
+  "generated_at_utc": "2026-12-01T19:58:31.400108+00:00",
+  "input_report": "/home/user/sa/reports/test-results.json",
+  "tests": {
+    "total": 124,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 73,
+    "pass_rate_percent": 100.0
+  },
+  "by_suite": {
+    "cross_browser": {
+      "total": 9,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 9,
+      "pass_rate_percent": null
+    },
+    "functional": {
+      "total": 53,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 53,
+      "pass_rate_percent": null
+    },
+    "performance_robustness": {
+      "total": 8,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8,
+      "pass_rate_percent": null
+    },
+    "responsive": {
+      "total": 4,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4,
+      "pass_rate_percent": null
+    },
+    "unit": {
+      "total": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "pass_rate_percent": 100.0
+    }
+  },
+  "by_user_story": {
+    "US1": {
+      "total": 17,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 17,
+      "pass_rate_percent": null
+    },
+    "US2": {
+      "total": 11,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 11,
+      "pass_rate_percent": null
+    },
+    "US3": {
+      "total": 15,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 15,
+      "pass_rate_percent": null
+    },
+    "US4": {
+      "total": 14,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 14,
+      "pass_rate_percent": null
+    },
+    "US5": {
+      "total": 16,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 16,
+      "pass_rate_percent": null
+    }
+  },
+  "by_design_technique": {
+    "Analyse des valeurs limites": {
+      "total": 9,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 9,
+      "pass_rate_percent": null
+    },
+    "Devinette d'erreur": {
+      "total": 7,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 7,
+      "pass_rate_percent": null
+    },
+    "Partition d'équivalence": {
+      "total": 18,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 18,
+      "pass_rate_percent": null
+    },
+    "Table de décision": {
+      "total": 10,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 10,
+      "pass_rate_percent": null
+    },
+    "Transition d'états": {
+      "total": 29,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 29,
+      "pass_rate_percent": null
+    }
+  },
+  "anomalies": [],
+  "note": "Classification heuristique; les échecs et les attentes restent à confirmer par revue QA."
+}
