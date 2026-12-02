@@ -121,7 +121,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             "Résultats réels : "
             f"{analysis['tests']['passed']} passed, {analysis['tests']['failed']} failed, "
-            f"{analysis['tests']['skipped']} skipped."
+            f"{analysis['tests']['xfailed']} xfailed, {analysis['tests']['skipped']} skipped."
         )
         return pytest_status
     raise AssertionError(f"Commande non traitée: {args.command}")
