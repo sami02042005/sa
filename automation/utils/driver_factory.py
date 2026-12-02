@@ -76,6 +76,27 @@ def _find_browser(browser: str) -> str | None:
     )
 
 
+def _browser_not_found_message(browser: str) -> str:
+    env_name = _BROWSER_BINARIES[browser][0]
+    configured = os.getenv(env_name, "").strip().strip('"')
+    if configured:
+        path = Path(configured)
+        if not path.is_file():
+            reason = f"{env_name} pointe vers un fichier absent : {configured!r}."
+        else:
+            expected = ", ".join(sorted(_EXPECTED_BINARY_NAMES[browser]))
+            reason = (
+                f"{env_name} pointe vers {path.name!r}, qui ne ressemble pas à un exécutable "
+                f"{browser} (noms attendus : {expected})."
+            )
+    else:
+        reason = f"Navigateur {browser} absent du PATH et des emplacements usuels."
+    return (
+        f"{reason} Installez le navigateur ou configurez correctement {env_name}, "
+        "ou utilisez SELENIUM_REMOTE_URL."
+    )
+
+
 def create_driver(browser: str | None = None, headless: bool | None = None):
     """Construit Chrome, Firefox ou Edge; lève BrowserUnavailable si non lançable."""
     from selenium import webdriver
@@ -114,10 +135,7 @@ def create_driver(browser: str | None = None, headless: bool | None = None):
     # En mode local, ne pas laisser Selenium Manager tenter un téléchargement
     # sans navigateur; un skip est alors plus rapide et honnête.
     if not remote and not _find_browser(selected):
-        raise BrowserUnavailable(
-            f"Navigateur {selected} absent du PATH. Installez-le ou configurez "
-            f"{_BROWSER_BINARIES[selected][0]}, ou utilisez SELENIUM_REMOTE_URL."
-        )
+        raise BrowserUnavailable(_browser_not_found_message(selected))
 
     try:
         if remote:

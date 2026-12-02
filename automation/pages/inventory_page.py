@@ -144,14 +144,18 @@ class InventoryPage(BasePage):
         return self.wait_visible(self.NAME).text.strip()
 
     def cart_count(self) -> int:
-        badges = self.driver.find_elements(*self.BADGE)
-        if not badges:
-            return 0
-        try:
-            text = badges[0].text.strip()
-        except StaleElementReferenceException:
-            return 0
-        return int(text) if text else 0
+        # Récupérer de nouveau le badge s'il est remplacé entre find_elements
+        # et la lecture du texte lors du rendu asynchrone.
+        for _attempt in range(2):
+            badges = self.driver.find_elements(*self.BADGE)
+            if not badges:
+                return 0
+            try:
+                text = badges[0].text.strip()
+            except StaleElementReferenceException:
+                continue
+            return int(text) if text else 0
+        raise StaleElementReferenceException("Le badge du panier a été remplacé pendant sa lecture.")
 
     def open_cart(self) -> None:
         # Le lien peut manquer un clic pendant un rerendu lent; un second essai

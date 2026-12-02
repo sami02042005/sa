@@ -25,3 +25,16 @@ def test_binaire_firefox_configure_est_utilise_si_son_nom_est_correct(tmp_path, 
     monkeypatch.setattr(driver_factory, "_windows_browser_paths", lambda _browser: [])
 
     assert driver_factory._find_browser("firefox") == str(firefox_binary)
+
+
+@pytest.mark.unit
+def test_erreur_navigateur_explique_un_binaire_configure_invalide(tmp_path, monkeypatch):
+    wrong_binary = tmp_path / "geckodriver.exe"
+    wrong_binary.write_bytes(b"fake driver binary")
+    monkeypatch.setenv("FIREFOX_BINARY", str(wrong_binary))
+
+    message = driver_factory._browser_not_found_message("firefox")
+
+    assert "FIREFOX_BINARY" in message
+    assert "geckodriver.exe" in message
+    assert "firefox.exe" in message

@@ -48,3 +48,46 @@ def test_badge_panier_reessaie_si_le_badge_est_remplace_pendant_le_rendu():
     page.cart_count = read_count
     assert page._wait_for_cart_count(1) is None
     assert attempts == 2
+
+
+@pytest.mark.unit
+def test_lecture_badge_recherche_un_nouvel_element_apres_stale():
+    class StaleBadge:
+        @property
+        def text(self):
+            raise StaleElementReferenceException("Le badge précédent a été remplacé.")
+
+    class CurrentBadge:
+        text = "2"
+
+    class Driver:
+        def __init__(self):
+            self.lookups = 0
+
+        def find_elements(self, *_locator):
+            self.lookups += 1
+            return [StaleBadge() if self.lookups == 1 else CurrentBadge()]
+
+    page = object.__new__(InventoryPage)
+    page.driver = Driver()
+
+    assert page.cart_count() == 2
+    assert page.driver.lookups == 2
+
+
+@pytest.mark.unit
+def test_lecture_badge_ne_confond_pas_deux_rendus_stale_avec_panier_vide():
+    class StaleBadge:
+        @property
+        def text(self):
+            raise StaleElementReferenceException("Le badge est en cours de remplacement.")
+
+    class Driver:
+        def find_elements(self, *_locator):
+            return [StaleBadge()]
+
+    page = object.__new__(InventoryPage)
+    page.driver = Driver()
+
+    with pytest.raises(StaleElementReferenceException):
+        page.cart_count()
