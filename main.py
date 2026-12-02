@@ -13,12 +13,17 @@ from generator.generate_testcases import generate_all
 from validator.coverage_report import write_coverage_matrix
 from validator.validate_testcases import validate_and_export
 
-SUITE_MARKERS = {
-    "functional": "functional",
-    "cross_browser": "cross_browser",
-    "responsive": "responsive",
-    "performance_robustness": "performance",
-    "all": None,
+# Cibler directement les dossiers évite de collecter puis de désélectionner
+# les tests des autres suites. Le test performance_glitch est aussi fonctionnel.
+SUITE_TARGETS = {
+    "functional": [
+        "automation/tests/functional",
+        "automation/tests/performance_robustness/test_robustness.py::test_TC_US1_011_performance_glitch_user_delai_etendu",
+    ],
+    "cross_browser": ["automation/tests/cross_browser"],
+    "responsive": ["automation/tests/responsive"],
+    "performance_robustness": ["automation/tests/performance_robustness"],
+    "all": [],
 }
 
 
@@ -30,10 +35,7 @@ def _run_tests(
     headless: bool | None = None,
 ) -> int:
     Path("reports").mkdir(exist_ok=True)
-    arguments: list[str] = []
-    marker = SUITE_MARKERS[suite]
-    if marker:
-        arguments.extend(["-m", marker])
+    arguments = list(SUITE_TARGETS[suite])
     if browser:
         arguments.extend(["--browser", browser])
     if base_url:
@@ -64,7 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("validate", help="Valider et exporter JSON/CSV")
 
     run = commands.add_parser("run", help="Lancer une suite pytest")
-    run.add_argument("--suite", choices=list(SUITE_MARKERS), default="all")
+    run.add_argument("--suite", choices=list(SUITE_TARGETS), default="all")
     _add_runtime_options(run)
 
     analyze = commands.add_parser("analyze", help="Analyser le rapport JSON pytest")

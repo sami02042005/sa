@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -32,8 +33,17 @@ class BasePage:
         return self.driver.current_url
 
     def heading_text(self) -> str:
-        heading = self.wait_visible((By.CSS_SELECTOR, "[data-test='title']"))
-        return heading.text.strip()
+        locator = (By.CSS_SELECTOR, "[data-test='title']")
+
+        def read_heading(driver: Any) -> str | bool:
+            try:
+                heading = driver.find_element(*locator)
+                return heading.text.strip() if heading.is_displayed() else False
+            except StaleElementReferenceException:
+                # Le site peut rerendre le titre après une navigation SPA.
+                return False
+
+        return self.wait.until(read_heading)
 
     def click(self, locator: tuple[str, str]) -> None:
         self.wait_clickable(locator).click()
