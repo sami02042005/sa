@@ -1,4 +1,4 @@
-"""Tests unitaires du routage CLI vers les marqueurs pytest."""
+"""Tests unitaires du routage CLI vers les dossiers de suites pytest."""
 
 import pytest
 
@@ -13,8 +13,15 @@ def test_parser_accepte_run_suite_performance_robustness():
     assert args.suite == "performance_robustness"
 
 
-def test_suite_cli_mappe_performance_robustness_au_marqueur():
-    assert main.SUITE_MARKERS["performance_robustness"] == "performance"
+def test_suite_cli_cible_directement_chaque_dossier_sans_marqueur_filtrant():
+    assert main.SUITE_TARGETS["functional"] == [
+        "automation/tests/functional",
+        "automation/tests/performance_robustness/test_robustness.py::test_TC_US1_011_performance_glitch_user_delai_etendu",
+    ]
+    assert main.SUITE_TARGETS["cross_browser"] == ["automation/tests/cross_browser"]
+    assert main.SUITE_TARGETS["responsive"] == ["automation/tests/responsive"]
+    assert main.SUITE_TARGETS["performance_robustness"] == ["automation/tests/performance_robustness"]
+    assert main.SUITE_TARGETS["all"] == []
 
 
 def test_run_pytest_transmet_navigateur_url_et_mode(monkeypatch):
@@ -30,5 +37,10 @@ def test_run_pytest_transmet_navigateur_url_et_mode(monkeypatch):
     )
     assert result == 0
     assert captured["arguments"] == [
-        "-m", "cross_browser", "--browser", "firefox", "--base-url", "https://example.test", "--headed"
+        "automation/tests/cross_browser",
+        "--browser",
+        "firefox",
+        "--base-url",
+        "https://example.test",
+        "--headed",
     ]

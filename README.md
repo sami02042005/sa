@@ -32,7 +32,7 @@ python main.py run --suite all
 python main.py analyze
 ```
 
-Les marqueurs pytest directs sont également disponibles : `pytest -m functional`, `pytest -m cross_browser`, `pytest -m responsive`, `pytest -m performance`. Les rapports d'exécution sont produits dans `reports/`.
+Les marqueurs pytest directs sont également disponibles : `pytest -m functional`, `pytest -m cross_browser`, `pytest -m responsive`, `pytest -m performance`. Cette forme collecte tout l'arbre puis désélectionne les autres marqueurs; ce n'est ni un échec ni un skip. Pour éviter le compteur « deselected », privilégiez `python main.py run --suite ...`, qui cible directement le dossier de la suite. Pour tout exécuter, utilisez `python main.py run --suite all`. Les rapports sont produits dans `reports/`.
 
 ## Configuration LLM et secrets
 
