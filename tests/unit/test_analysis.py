@@ -83,7 +83,17 @@ def test_taux_de_reussite_exclut_les_skips():
     assert result["passed"] == 1
     assert result["failed"] == 1
     assert result["skipped"] == 1
+    assert result["xfailed"] == 0
     assert result["pass_rate_percent"] == 50.0
+
+
+@pytest.mark.unit
+def test_xfail_est_compte_a_part_sans_augmenter_le_taux_de_reussite():
+    result = _metrics([{"outcome": "passed"}, {"outcome": "xfailed"}])
+    assert result["total"] == 2
+    assert result["passed"] == 1
+    assert result["xfailed"] == 1
+    assert result["pass_rate_percent"] == 100.0
 
 
 @pytest.mark.unit
@@ -102,10 +112,10 @@ def test_analyse_cree_json_anomalies_et_matrice(tmp_path):
                 "user_properties": [["tc_id", "TC-US1-001"]],
             },
             {
-                "nodeid": "automation/tests/functional/test_catalog.py::test_TC_US2_011_problem_user",
+                "nodeid": "automation/tests/functional/test_catalog.py::test_TC_US2_002_tri_prix",
                 "outcome": "failed",
                 "keywords": ["functional"],
-                "user_properties": [["tc_id", "TC-US2-011"]],
+                "user_properties": [["tc_id", "TC-US2-002"]],
                 "call": {"longrepr": "AssertionError: images are duplicated"},
             },
             {
@@ -114,6 +124,13 @@ def test_analyse_cree_json_anomalies_et_matrice(tmp_path):
                 "keywords": ["cross_browser"],
                 "user_properties": [["tc_id", "TC-US4-009"]],
                 "setup": {"longrepr": "No browser installed"},
+            },
+            {
+                "nodeid": "automation/tests/functional/test_catalog.py::test_TC_US2_011_problem_user",
+                "outcome": "xfailed",
+                "keywords": ["functional", "xfail"],
+                "user_properties": [["tc_id", "TC-US2-011"]],
+                "call": {"longrepr": "_pytest.outcomes.XFailed: SauceDemo missing image asset"},
             },
         ]
     }
@@ -127,16 +144,19 @@ def test_analyse_cree_json_anomalies_et_matrice(tmp_path):
         anomalies_path=tmp_path / "anomalies.md",
     )
     assert summary["tests"] == {
-        "total": 3,
+        "total": 4,
         "passed": 1,
         "failed": 1,
         "skipped": 1,
+        "xfailed": 1,
         "pass_rate_percent": 50.0,
     }
     assert summary["anomalies"][0]["category"] == "bug applicatif probable"
+    assert summary["anomalies"][1]["category"] == "défaut connu (échec attendu)"
     assert (tmp_path / "analysis.json").exists()
     assert "problem_user" in (tmp_path / "anomalies.md").read_text(encoding="utf-8")
     with (tmp_path / "traceability.csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert any(row["test_case_id"] == "TC-US1-001" and row["result"] == "passed" for row in rows)
     assert any(row["test_case_id"] == "TC-US4-009" and row["result"] == "skipped" for row in rows)
+    assert any(row["test_case_id"] == "TC-US2-011" and row["result"] == "xfailed" for row in rows)

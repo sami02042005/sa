@@ -1,6 +1,7 @@
 """Scénarios fonctionnels menu, logout, protection des routes et reset."""
 
 import pytest
+from selenium.webdriver.common.by import By
 
 from automation.pages.inventory_page import InventoryPage
 from automation.pages.login_page import LoginPage

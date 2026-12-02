@@ -21,6 +21,8 @@ class InventoryPage(BasePage):
     ITEM = (By.CSS_SELECTOR, "[data-test='inventory-item']")
     NAME = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
     PRICE = (By.CSS_SELECTOR, "[data-test='inventory-item-price']")
+    SORT_VALUE_ALIASES = {"price_asc": "lohi", "price_desc": "hilo"}
+    SORT_OPTION_VALUES = frozenset({"az", "za", "lohi", "hilo"})
 
     def wait_loaded(self) -> "InventoryPage":
         self.wait_visible(self.TITLE)
@@ -57,9 +59,18 @@ class InventoryPage(BasePage):
             sources.append(image.get_attribute("src") or "")
         return sources
 
+    @classmethod
+    def _sort_option_value(cls, value: str) -> str:
+        """Convertit les alias métier vers les valeurs du select SauceDemo."""
+        option_value = cls.SORT_VALUE_ALIASES.get(value, value)
+        if option_value not in cls.SORT_OPTION_VALUES:
+            raise ValueError(f"Tri inconnu: {value}. Valeurs acceptées: {sorted(cls.SORT_OPTION_VALUES)}")
+        return option_value
+
     def sort_by(self, value: str) -> None:
-        Select(self.wait_visible(self.SORT)).select_by_value(value)
-        self.wait.until(lambda _driver: self._order_matches(value))
+        option_value = self._sort_option_value(value)
+        Select(self.wait_visible(self.SORT)).select_by_value(option_value)
+        self.wait.until(lambda _driver: self._order_matches(option_value))
 
     def _order_matches(self, value: str) -> bool:
         names = self.product_names()

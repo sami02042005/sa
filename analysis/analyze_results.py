@@ -98,7 +98,12 @@ def classify_failure(test: dict[str, Any]) -> tuple[str, str]:
 
 
 def _metrics(tests: list[dict[str, Any]]) -> dict[str, Any]:
-    counts = {status: sum(test.get("outcome") == status for test in tests) for status in ("passed", "failed", "skipped")}
+    counts = {
+        status: sum(test.get("outcome") == status for test in tests)
+        for status in ("passed", "failed", "skipped", "xfailed")
+    }
+    # Les échecs attendus (xfail) et les prérequis absents (skipped) ne sont
+    # ni des succès ni des tests effectivement passés.
     executed = counts["passed"] + counts["failed"]
     return {
         "total": len(tests),
@@ -140,6 +145,13 @@ def _write_traceability_matrix(cases: list[dict[str, Any]], tests: list[dict[str
                 script = str(test.get("nodeid", "")).split("::", 1)[0]
                 suites = ";".join(_suite_names(test))
                 category, note = classify_failure(test) if outcome == "failed" else ("", "")
+                if outcome == "xfailed":
+                    category = "défaut connu (échec attendu)"
+                    details = _failure_text(test)
+                    if "XFailed:" in details:
+                        note = details.partition("XFailed:")[2].splitlines()[0].strip()
+                    else:
+                        note = "Scénario marqué comme échec attendu."
                 if outcome == "skipped":
                     details = _failure_text(test)
                     if "Skipped:" in details:
@@ -208,17 +220,28 @@ def analyze_results(
             if case:
                 by_story[case["user_story"]].append(test)
                 by_technique[case["design_technique"]].append(test)
-        if test.get("outcome") == "failed":
+        outcome = test.get("outcome")
+        if outcome == "failed":
             category, note = classify_failure(test)
-            anomalies.append(
-                {
-                    "test": str(test.get("nodeid", "")),
-                    "case_ids": ",".join(extract_case_ids(test)),
-                    "category": category,
-                    "note": note,
-                    "details": _failure_text(test)[:2000],
-                }
+        elif outcome == "xfailed":
+            category = "défaut connu (échec attendu)"
+            details = _failure_text(test)
+            note = (
+                details.partition("XFailed:")[2].splitlines()[0].strip()
+                if "XFailed:" in details
+                else "Scénario marqué comme échec attendu."
             )
+        else:
+            continue
+        anomalies.append(
+            {
+                "test": str(test.get("nodeid", "")),
+                "case_ids": ",".join(extract_case_ids(test)),
+                "category": category,
+                "note": note,
+                "details": _failure_text(test)[:2000],
+            }
+        )
 
     summary = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -242,10 +265,11 @@ def analyze_results(
         f"- Tests présents dans le rapport : {summary['tests']['total']}",
         f"- Réussis : {summary['tests']['passed']}",
         f"- Échoués : {summary['tests']['failed']}",
+        f"- Échecs attendus (xfail) : {summary['tests']['xfailed']}",
         f"- Skippés : {summary['tests']['skipped']}",
         f"- Taux de réussite des cas exécutés : {summary['tests']['pass_rate_percent'] if summary['tests']['pass_rate_percent'] is not None else 'non calculable (aucun cas exécuté)'}%",
         "",
-        "> Les skips dus à l'absence de navigateur sont des prérequis d'environnement, pas des succès. La classification des échecs est heuristique.",
+        "> Les skips signalent des prérequis d'environnement absents, pas des succès. Un xfail est un défaut connu, explicitement attendu et toujours visible; il n'est pas compté comme succès. La classification des échecs est heuristique.",
         "",
         "## Échecs/anomalies",
         "",
@@ -277,7 +301,7 @@ def main() -> int:
     summary = analyze_results(args.results, args.cases, llm_summary=args.llm_summary)
     print(
         f"Analyse créée : {summary['tests']['passed']} réussis, {summary['tests']['failed']} échoués, "
-        f"{summary['tests']['skipped']} skippés."
+        f"{summary['tests']['xfailed']} xfail (échecs attendus), {summary['tests']['skipped']} skippés."
     )
     return 0
 
