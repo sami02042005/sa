@@ -752,7 +752,7 @@
       "Exécuter le scénario : ajout rapide répété du même produit.",
       "Vérifier le résultat attendu et l'état de la session."
     ],
-    "expected_result": "Le produit n'est pas compté plusieurs fois par une action unique d'ajout.",
+    "expected_result": "Après le double-clic, le produit reste présent exactement une fois dans le panier et le badge vaut 1.",
     "type": "négatif",
     "design_technique": "Devinette d'erreur",
     "acceptance_criterion": "US3-AC01",

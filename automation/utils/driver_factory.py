@@ -21,13 +21,80 @@ _BROWSER_BINARIES = {
     "msedge": ("EDGE_BINARY", ("microsoft-edge", "microsoft-edge-stable", "msedge", "edge")),
 }
 
+_EXPECTED_BINARY_NAMES = {
+    "chrome": {"chrome", "chrome.exe", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"},
+    "chromium": {"chromium", "chromium.exe", "chromium-browser", "chrome.exe"},
+    "firefox": {"firefox", "firefox.exe"},
+    "edge": {"msedge", "msedge.exe", "microsoft-edge", "microsoft-edge-stable"},
+    "msedge": {"msedge", "msedge.exe", "microsoft-edge", "microsoft-edge-stable"},
+}
+
+
+def _windows_browser_paths(browser: str) -> list[Path]:
+    """Emplacements d'installation Windows usuels quand l'exécutable n'est pas dans PATH."""
+    if os.name != "nt":
+        return []
+    roots = [
+        os.getenv("ProgramFiles"),
+        os.getenv("ProgramFiles(x86)"),
+        os.getenv("LOCALAPPDATA"),
+    ]
+    relative_paths = {
+        "chrome": (
+            Path("Google") / "Chrome" / "Application" / "chrome.exe",
+            Path("Programs") / "Google" / "Chrome" / "Application" / "chrome.exe",
+        ),
+        "chromium": (Path("Chromium") / "Application" / "chrome.exe",),
+        "firefox": (
+            Path("Mozilla Firefox") / "firefox.exe",
+            Path("Programs") / "Mozilla Firefox" / "firefox.exe",
+        ),
+        "edge": (Path("Microsoft") / "Edge" / "Application" / "msedge.exe",),
+        "msedge": (Path("Microsoft") / "Edge" / "Application" / "msedge.exe",),
+    }[browser]
+    return [Path(root) / relative for root in roots if root for relative in relative_paths]
+
 
 def _find_browser(browser: str) -> str | None:
     env_name, candidates = _BROWSER_BINARIES[browser]
-    configured = os.getenv(env_name)
-    if configured and Path(configured).is_file():
-        return configured
-    return next((path for candidate in candidates if (path := shutil.which(candidate))), None)
+    expected_names = _EXPECTED_BINARY_NAMES[browser]
+
+    configured = os.getenv(env_name, "").strip().strip('"')
+    if configured:
+        path = Path(configured)
+        if path.is_file() and path.name.lower() in expected_names:
+            return str(path)
+
+    for candidate in candidates:
+        found = shutil.which(candidate)
+        if found and Path(found).name.lower() in expected_names:
+            return found
+
+    return next(
+        (str(path) for path in _windows_browser_paths(browser) if path.is_file()),
+        None,
+    )
+
+
+def _browser_not_found_message(browser: str) -> str:
+    env_name = _BROWSER_BINARIES[browser][0]
+    configured = os.getenv(env_name, "").strip().strip('"')
+    if configured:
+        path = Path(configured)
+        if not path.is_file():
+            reason = f"{env_name} pointe vers un fichier absent : {configured!r}."
+        else:
+            expected = ", ".join(sorted(_EXPECTED_BINARY_NAMES[browser]))
+            reason = (
+                f"{env_name} pointe vers {path.name!r}, qui ne ressemble pas à un exécutable "
+                f"{browser} (noms attendus : {expected})."
+            )
+    else:
+        reason = f"Navigateur {browser} absent du PATH et des emplacements usuels."
+    return (
+        f"{reason} Installez le navigateur ou configurez correctement {env_name}, "
+        "ou utilisez SELENIUM_REMOTE_URL."
+    )
 
 
 def create_driver(browser: str | None = None, headless: bool | None = None):
@@ -68,10 +135,7 @@ def create_driver(browser: str | None = None, headless: bool | None = None):
     # En mode local, ne pas laisser Selenium Manager tenter un téléchargement
     # sans navigateur; un skip est alors plus rapide et honnête.
     if not remote and not _find_browser(selected):
-        raise BrowserUnavailable(
-            f"Navigateur {selected} absent du PATH. Installez-le ou configurez "
-            f"{_BROWSER_BINARIES[selected][0]}, ou utilisez SELENIUM_REMOTE_URL."
-        )
+        raise BrowserUnavailable(_browser_not_found_message(selected))
 
     try:
         if remote:
@@ -83,7 +147,12 @@ def create_driver(browser: str | None = None, headless: bool | None = None):
         else:
             driver = webdriver.Edge(options=options)
     except (NoSuchDriverException, WebDriverException) as exc:
-        raise BrowserUnavailable(f"Impossible de démarrer {selected}: {exc.__class__.__name__}: {exc}") from exc
+        binary = _find_browser(selected) or "non trouvé"
+        env_name = _BROWSER_BINARIES[selected][0]
+        raise BrowserUnavailable(
+            f"Impossible de démarrer {selected} (binaire détecté : {binary}; "
+            f"vérifiez {env_name} dans .env) : {exc.__class__.__name__}: {exc}"
+        ) from exc
 
     driver.set_page_load_timeout(settings.page_load_timeout_seconds)
     driver.implicitly_wait(0)

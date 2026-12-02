@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 
 from automation.pages.base_page import BasePage
@@ -39,13 +40,34 @@ class CheckoutPage(BasePage):
             field.clear()
             if value:
                 field.send_keys(value)
+                self.wait.until(
+                    lambda driver: self._field_value_is(driver, locator, value),
+                    f"La valeur du champ {locator[1]} n'a pas été enregistrée.",
+                )
+
+    @staticmethod
+    def _field_value_is(driver: Any, locator: tuple[str, str], expected: str) -> bool:
+        try:
+            return driver.find_element(*locator).get_attribute("value") == expected
+        except StaleElementReferenceException:
+            return False
 
     def submit_information(self) -> None:
         self.click(self.CONTINUE)
 
     def continue_to_overview(self) -> None:
         self.submit_information()
-        self.wait_url_contains("checkout-step-two.html")
+        self.wait.until(self._checkout_advanced_or_rejected)
+        if "checkout-step-two.html" not in self.driver.current_url:
+            raise AssertionError(f"Le formulaire de checkout a été refusé : {self.error_message()}")
+
+    def _checkout_advanced_or_rejected(self, driver: Any) -> bool:
+        if "checkout-step-two.html" in driver.current_url:
+            return True
+        try:
+            return any(element.is_displayed() for element in driver.find_elements(*self.ERROR))
+        except StaleElementReferenceException:
+            return False
 
     def error_message(self) -> str:
         return self.wait_visible(self.ERROR).text.strip()

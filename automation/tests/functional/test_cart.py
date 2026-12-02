@@ -113,9 +113,9 @@ def test_TC_US3_008_double_clic_ne_cree_pas_de_doublon(inventory, case_data):
     case = case_data("TC-US3-008")
     product = case["test_data"]["product"]
     inventory.double_click_add_product(product)
-    # Le contrôle porte sur l'absence de quantité dupliquée; le comportement exact
-    # du double-clic (bouton Add/Remove) est un point à confirmer sur le site réel.
-    assert inventory.cart_count() <= case["test_data"]["items"]
+    # Le double-clic doit laisser le produit présent exactement une fois;
+    # un panier vide ne satisfait pas ce scénario.
+    assert inventory.cart_count() == case["test_data"]["items"]
 
 
 @pytest.mark.functional

@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import Select
@@ -92,15 +93,29 @@ class InventoryPage(BasePage):
                 return card
         raise LookupError(f"Produit introuvable dans le catalogue : {product_name}")
 
+    def _wait_for_cart_count(self, expected: int) -> None:
+        def count_matches(_driver) -> bool:
+            try:
+                return self.cart_count() == expected
+            except StaleElementReferenceException:
+                # Le badge est remplacé pendant le rerendu React après le clic.
+                return False
+
+        self.wait.until(count_matches, f"Le badge du panier n'a pas atteint {expected} article(s).")
+
     def add_product(self, product_name: str) -> None:
+        expected_count = self.cart_count() + 1
         card = self._card_for(product_name)
         button = card.find_element(By.CSS_SELECTOR, "button[data-test^='add-to-cart'], button.btn_inventory")
         button.click()
+        self._wait_for_cart_count(expected_count)
 
     def remove_product(self, product_name: str) -> None:
+        expected_count = max(0, self.cart_count() - 1)
         card = self._card_for(product_name)
         button = card.find_element(By.CSS_SELECTOR, "button[data-test^='remove'], button.btn_inventory")
         button.click()
+        self._wait_for_cart_count(expected_count)
 
     def double_click_add_product(self, product_name: str) -> None:
         """Envoie un double-clic réel sur le bouton pour vérifier l'idempotence."""
@@ -110,8 +125,10 @@ class InventoryPage(BasePage):
         ActionChains(self.driver).double_click(button).perform()
 
     def add_detail_product(self) -> None:
+        expected_count = self.cart_count() + 1
         button = self.wait_clickable((By.CSS_SELECTOR, "button[data-test^='add-to-cart'], button.btn_inventory"))
         button.click()
+        self._wait_for_cart_count(expected_count)
 
     def open_product(self, product_name: str) -> None:
         self._card_for(product_name).find_element(*self.NAME).click()
@@ -127,9 +144,28 @@ class InventoryPage(BasePage):
         return self.wait_visible(self.NAME).text.strip()
 
     def cart_count(self) -> int:
-        badges = self.driver.find_elements(*self.BADGE)
-        return int(badges[0].text) if badges and badges[0].text.strip() else 0
+        # Récupérer de nouveau le badge s'il est remplacé entre find_elements
+        # et la lecture du texte lors du rendu asynchrone.
+        for _attempt in range(2):
+            badges = self.driver.find_elements(*self.BADGE)
+            if not badges:
+                return 0
+            try:
+                text = badges[0].text.strip()
+            except StaleElementReferenceException:
+                continue
+            return int(text) if text else 0
+        raise StaleElementReferenceException("Le badge du panier a été remplacé pendant sa lecture.")
 
     def open_cart(self) -> None:
-        self.click(self.CART_LINK)
-        self.wait_url_contains("cart.html")
+        # Le lien peut manquer un clic pendant un rerendu lent; un second essai
+        # n'est effectué que si le navigateur est toujours sur le catalogue.
+        for attempt in range(2):
+            self.click(self.CART_LINK)
+            try:
+                self.wait_url_contains("cart.html")
+                return
+            except TimeoutException:
+                still_on_inventory = "inventory.html" in self.driver.current_url
+                if attempt == 1 or not still_on_inventory:
+                    raise
