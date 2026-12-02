@@ -70,9 +70,9 @@ def test_TC_US3_008_double_clic_rapide_sur_ajout_ne_duplique_pas(driver, base_ur
     LoginPage(driver, base_url).open().login(settings.username, settings.password)
     inventory = InventoryPage(driver, base_url).wait_loaded()
     inventory.double_click_add_product(product)
-    # L'invariant de ce scénario est l'absence de doublon; sur l'UI SauceDemo,
-    # le second clic peut déjà viser le bouton Remove et ramener le panier à zéro.
-    assert inventory.cart_count() <= case["test_data"]["items"]
+    # Un double-clic doit laisser le produit présent exactement une fois;
+    # un panier vide est un échec, même si aucun doublon n'a été créé.
+    assert inventory.cart_count() == case["test_data"]["items"]
 
 
 @pytest.mark.performance
